@@ -1,9 +1,9 @@
-import thisApp from "../init.js";
+import { Instance } from "../init.js";
 import g from "./generic.js";
 
 ("use strict");
 
-export default class Display {
+export class Display {
   element;
   /**
    * @summary The HTML element(s) currently on the display - corresponds to this.currentImport.element
@@ -115,15 +115,15 @@ export default class Display {
 
       this?.currentImport?.deconstruct();
 
-      const isInternalView = thisApp.views.includes(viewName);
+      const isInternalView = Instance.views.includes(viewName);
 
       // We save the current view in a class-scope property so we can handle the corresponding events seperately from any other views that may be being processed --
       if (isInternalView) {
         this.currentImport = await this.getInternalView(viewName, param);
-        thisApp.logger.log(`Using internal view protocol`);
+        Instance.logger.log(`Using internal view protocol`);
       } else {
         this.currentImport = await this.getView(viewName, param);
-        thisApp.logger.log(`Using app view protocol`);
+        Instance.logger.log(`Using app view protocol`);
       }
 
       const element = await this.currentImport.build();
@@ -131,7 +131,7 @@ export default class Display {
       if (!element)
         throw "View build failed - check if your View's HTML method returns an element";
 
-      thisApp.logger.log(`Successfully built view '${viewName}'`);
+      Instance.logger.log(`Successfully built view '${viewName}'`);
 
       this.activeViewName = viewName;
 
@@ -140,25 +140,27 @@ export default class Display {
           throw `View ${element?.id ?? ""} has option requiredParameter enabled, ${typeof param} passed`;
       }
 
+      this.currentImport.assignEvents(this.currentImport.events);
+
       // --Like this
       this.#write(element);
       this.currentImport.appendEvents();
-      thisApp.logger.log(`Appended events for view '${viewName}'`);
+      Instance.logger.log(`Appended events for view '${viewName}'`);
 
-      if (this.currentImport.events?.postWrite) {
-        this.currentImport.events.postWrite();
-        thisApp.logger.log(`Executed postWrite for view '${viewName}'`);
+      if (this.currentImport.events?.postConstruct) {
+        this.currentImport.events.postConstruct();
+        Instance.logger.log(`Executed postConstruct for view '${viewName}'`);
       }
 
-      thisApp.debugHandler.createDebug("posted " + viewName, true);
-      thisApp.logger.log("Posted view: '" + viewName + "'");
+      Instance.debugHandler.createDebug("posted " + viewName, true);
+      Instance.logger.log("Posted view: '" + viewName + "'");
     } catch (err) {
       if (viewName !== "error") {
         this.postView("error", ["FATAL", err]);
       } else {
         this.element?.children[0].remove();
       }
-      thisApp.debugHandler.createDebug("FATAL", true);
+      Instance.debugHandler.createDebug("FATAL", true);
       console.error(err);
       return false;
     }
@@ -167,7 +169,7 @@ export default class Display {
   // I had to split these up the stupid way because import() does not accept any expression as parameter
   // But somehow a template literal is fine
   async getView(viewName, param = null) {
-    const imp = await import(`${thisApp.viewDir}/${viewName}.js`);
+    const imp = await import(`${Instance.viewDir}/${viewName}.js`);
 
     return this.#processView(imp, param);
   }

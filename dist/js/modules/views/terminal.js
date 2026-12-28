@@ -1,5 +1,5 @@
 import GNS from "../../../gns/gns.js";
-import View from "../viewTemplate.js";
+import { View } from "../viewTemplate.js";
 import g from "../generic.js";
 import GameNugget from "../../init.js";
 

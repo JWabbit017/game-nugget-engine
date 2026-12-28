@@ -1,6 +1,6 @@
-import thisApp from "../../init.js";
+import { Instance } from "../../init.js";
 import g from "../generic.js";
-import View from "../viewTemplate.js";
+import { View } from "../viewTemplate.js";
 
 class ErrorView extends View {
   static unknownError = [
@@ -20,7 +20,7 @@ class ErrorView extends View {
   }
 
   static gotoPreload() {
-    thisApp.display.postView(thisApp.preloadView);
+    Instance.display.postView(Instance.preloadView);
   }
 
   static HTML(err) {

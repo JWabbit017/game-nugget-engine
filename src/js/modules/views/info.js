@@ -1,15 +1,15 @@
-import thisApp from "../../init.js";
+import { Instance } from "../../init.js";
 import g from "../generic.js";
-import View from "../viewTemplate.js";
+import { View } from "../viewTemplate.js";
 
 class Info extends View {
   constructor(text) {
-    const previous = thisApp.display.currentImport;
+    const previous = Instance.display.currentImport;
 
     super(Info.HTML(text));
 
     setTimeout(() => {
-      thisApp.display.postView(previous.element.getAttribute("id"));
+      Instance.display.postView(previous.element.getAttribute("id"));
     }, 2000);
 
     this.options.requiresParameter = true;

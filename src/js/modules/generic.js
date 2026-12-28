@@ -1,4 +1,4 @@
-import thisApp from "../init.js";
+import { Instance } from "../init.js";
 
 export default class g {
   /**
@@ -37,8 +37,8 @@ export default class g {
    * @param {Error} err The full error passed to the catch block.
    */
   static catchToDebug(funcName, err) {
-    thisApp.debugHandler.createDebug(funcName + " error");
-    thisApp.display.lastError = err;
+    Instance.debugHandler.createDebug(funcName + " error");
+    Instance.display.lastError = err;
   }
 
   /**
@@ -57,7 +57,7 @@ export default class g {
         throw new Error("Response is undefined");
       }
     } catch (err) {
-      thisApp.display.postView("error", ["NETWORKING", err]);
+      Instance.display.postView("error", ["NETWORKING", err]);
       console.error(err);
     }
   }

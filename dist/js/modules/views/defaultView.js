@@ -1,13 +1,13 @@
-import thisApp from "../../init.js";
+import { Instance } from "../../init.js";
 import g from "../generic.js";
-import View from "../viewTemplate.js";
+import { View } from "../viewTemplate.js";
 
 class DefaultView extends View {
   static selectedMenuItem = 1;
 
   constructor() {
     super(DefaultView.HTML, {
-      postWrite: DefaultView.applyArrow,
+      postConstruct: DefaultView.applyArrow,
       a: DefaultView.requestParameterForView,
       up: DefaultView.menuUp,
       down: DefaultView.menuDown,
@@ -15,7 +15,7 @@ class DefaultView extends View {
   }
 
   static requestParameterForView() {
-    thisApp.debugHandler.debugPrompt(DefaultView.gotoSelected);
+    Instance.debugHandler.debugPrompt(DefaultView.gotoSelected);
   }
 
   static getTarget() {
@@ -31,17 +31,17 @@ class DefaultView extends View {
   }
 
   static gotoSelected(value) {
-    thisApp.display.postView(DefaultView.getTarget(), value);
+    Instance.display.postView(DefaultView.getTarget(), value);
   }
 
   static menuDown() {
-    if (DefaultView.selectedMenuItem < thisApp.views.length)
+    if (DefaultView.selectedMenuItem < Instance.views.length)
       DefaultView.selectedMenuItem++;
     DefaultView.moveMenu();
   }
 
   static moveMenu() {
-    thisApp.debugHandler.createDebug("menu " + DefaultView.selectedMenuItem);
+    Instance.debugHandler.createDebug("menu " + DefaultView.selectedMenuItem);
     DefaultView.applyArrow();
   }
 
@@ -63,8 +63,8 @@ class DefaultView extends View {
 
     const list = g.newElement("ul");
 
-    for (const view of thisApp.views) {
-      if (thisApp.views.includes(view)) {
+    for (const view of Instance.views) {
+      if (Instance.views.includes(view)) {
         const el = g.newElement("li", view);
         el.setAttribute("data-location", view);
 

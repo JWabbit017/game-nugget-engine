@@ -1,5 +1,5 @@
-import View from "../viewTemplate.js";
-import thisApp from "../../init.js";
+import { View } from "../viewTemplate.js";
+import { Instance } from "../../init.js";
 import g from "../generic.js";
 import defaultView from "./defaultView.js";
 import error from "./error.js";
@@ -17,7 +17,7 @@ class ReloadViews extends View {
     super(ReloadViews.HTML, {});
 
     setTimeout(() => {
-      thisApp.display.preload(thisApp.preloadView);
+      Instance.display.preload(Instance.preloadView);
     }, 1500);
   }
 

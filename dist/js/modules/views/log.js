@@ -1,6 +1,6 @@
 import GameNugget from "../../init.js";
 import g from "../generic.js";
-import View from "../viewTemplate.js";
+import { View } from "../viewTemplate.js";
 
 class Log extends View {
   previous;
@@ -8,17 +8,17 @@ class Log extends View {
 
   constructor() {
     super(Log.HTML, {
-      postWrite: Log.postWrite,
-      a: Log.aEvent,
+      postConstruct: Log.postConstruct,
+      a: Log.a,
       b: Log.filterDebug,
     });
 
     this.previous = GameNugget.display.currentView?.id ?? "defaultView";
 
-    // TODO: Fix log view not being able to refresh anything happening while it is on screen - including its own postWrite
+    // TODO: Fix log view not being able to refresh anything happening while it is on screen - including its own postConstruct
   }
 
-  static postWrite() {
+  static postConstruct() {
     const reversed = GameNugget.logger.logs.reverse();
     for (const entry of reversed) {
       const entryLine = g.newElement("span", `[${entry[0]}]: ${entry[1]}`);
@@ -39,7 +39,7 @@ class Log extends View {
     GameNugget.logger.logs.reverse();
   }
 
-  static aEvent() {
+  static a() {
     GameNugget.logger.clear();
     GameNugget.display.refresh();
   }

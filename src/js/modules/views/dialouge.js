@@ -1,6 +1,6 @@
-import thisApp from "../../init.js";
+import { Instance } from "../../init.js";
 import g from "../generic.js";
-import View from "../viewTemplate.js";
+import { View } from "../viewTemplate.js";
 
 class Dialouge extends View {
   static selectedMenuItem = 1;
@@ -11,10 +11,10 @@ class Dialouge extends View {
       q: "Default",
       options: {
         Yes: () => {
-          thisApp.display.postView("info", "youre did it");
+          Instance.display.postView("info", "youre did it");
         },
         No: () => {
-          thisApp.display.postView("info", "ouch");
+          Instance.display.postView("info", "ouch");
         },
       },
     },
@@ -23,10 +23,10 @@ class Dialouge extends View {
       q: "Default",
       options: {
         Yes: () => {
-          thisApp.display.postView("error", ["Dialouge", "dialouge accepted"]);
+          Instance.display.postView("error", ["Dialouge", "dialouge accepted"]);
         },
         No: () => {
-          thisApp.display.postView("error", ["Dialouge", "dialouge rejected"]);
+          Instance.display.postView("error", ["Dialouge", "dialouge rejected"]);
         },
       },
     };
@@ -62,7 +62,7 @@ class Dialouge extends View {
   }
 
   static moveMenu() {
-    thisApp.debugHandler.createDebug("option " + Dialouge.selectedMenuItem);
+    Instance.debugHandler.createDebug("option " + Dialouge.selectedMenuItem);
     Dialouge.applyArrow();
   }
 

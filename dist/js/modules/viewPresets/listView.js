@@ -1,4 +1,4 @@
-import thisApp from "../../init.js";
+import { Instance } from "../../init.js";
 
 export default class ListView {
   static listLength = 1;
@@ -22,7 +22,7 @@ export default class ListView {
   }
 
   static moveMenu() {
-    thisApp.debugHandler.createDebug("menu " + selectedMenuItem);
+    Instance.debugHandler.createDebug("menu " + selectedMenuItem);
     ListView.applyArrow();
   }
 

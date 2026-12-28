@@ -1,7 +1,7 @@
 import GNS from "../../../gns/gns.js";
-import View from "../viewTemplate.js";
+import { View } from "../viewTemplate.js";
 import g from "../generic.js";
-import GameNugget from "../../init.js";
+import { Instance } from "../../init.js";
 
 export class Terminal extends View {
   commands = [];
@@ -16,7 +16,7 @@ export class Terminal extends View {
   constructor() {
     super(Terminal.HTML());
 
-    this.previous = GameNugget.display.currentView?.id ?? "terminal";
+    this.previous = Instance.display.currentView?.id ?? "terminal";
 
     this.assignEvents({
       a: this.run,
@@ -110,7 +110,7 @@ export class Terminal extends View {
 
   enterCommand = async (value = "") => {
     this.commands.push(value);
-    GameNugget.logger.log("GNS Terminal executed: " + value);
+    Instance.logger.log("GNS Terminal executed: " + value);
 
     if (!value.match("--")) value += "--";
 
@@ -136,7 +136,7 @@ export class Terminal extends View {
 
     const output = g.newElement("pre");
 
-    if (GameNugget.config?.retroTerminal === "true") {
+    if (Instance.config?.retroTerminal === "true") {
       terminal.setAttribute("data-retro", "true");
     }
 

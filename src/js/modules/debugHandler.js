@@ -1,7 +1,7 @@
-import thisApp from "../init.js";
+import { Instance } from "../init.js";
 import g from "./generic.js";
 
-export default class DebugHandler {
+export class DebugHandler {
   loc;
 
   constructor(place) {
@@ -11,7 +11,7 @@ export default class DebugHandler {
       if (
         event.key === "t" &&
         document.querySelector("#debug") === null &&
-        thisApp.display.currentView.id !== "terminal"
+        Instance.display.currentView.id !== "terminal"
       ) {
         this.#createCommandInterface();
       }
@@ -28,9 +28,9 @@ export default class DebugHandler {
    * @param {boolean} queue If this message is to be queued behind other debugs currently on page. Defaults to false.
    */
   createDebug(text, queue = false) {
-    thisApp.logger.log(`----DEBUG: ${text}`);
+    Instance.logger.log(`----DEBUG: ${text}`);
 
-    if (thisApp.optionEnabled("debugOutput")) {
+    if (Instance.optionEnabled("debugOutput")) {
       if (this.debugPresent() && queue) {
         const pingForDebug = setInterval(() => {
           if (!this.debugPresent()) {
@@ -101,10 +101,10 @@ export default class DebugHandler {
         const commandValue = results[2];
         const commandParameter = results[3];
 
-        thisApp.logger.log("Inline Terminal executed: " + goto);
+        Instance.logger.log("Inline Terminal executed: " + goto);
 
         if (
-          !thisApp.optionEnabled("commandsEnabled") &&
+          !Instance.optionEnabled("commandsEnabled") &&
           commandName !== "config"
         ) {
           return;
@@ -139,32 +139,32 @@ export default class DebugHandler {
   #goto(commandValue, commandParameter = null) {
     switch (commandValue) {
       case "pokemonList":
-        thisApp.display.postView(commandValue);
+        Instance.display.postView(commandValue);
         setTimeout(() => {
           for (let i = 1; i < Number(commandParameter ?? 1); i++) {
-            thisApp.display.currentImport.downEvent();
+            Instance.display.currentImport.down();
           }
         }, 600);
         break;
       default:
-        thisApp.display.postView(commandValue, commandParameter ?? null);
+        Instance.display.postView(commandValue, commandParameter ?? null);
         break;
     }
   }
 
   #show(commandValue, commandParameter) {
-    thisApp.display.postView("error", [
+    Instance.display.postView("error", [
       `${commandValue}${commandParameter !== undefined ? "." : ""}${
         commandParameter ?? ""
       }`,
-      thisApp.display[commandParameter] !== undefined
-        ? thisApp.display[commandValue][commandParameter]
-        : thisApp.display[commandValue],
+      Instance.display[commandParameter] !== undefined
+        ? Instance.display[commandValue][commandParameter]
+        : Instance.display[commandValue],
     ]);
   }
 
   #config(commandValue, commandParameter) {
-    thisApp.setOption(commandValue, commandParameter);
+    Instance.setOption(commandValue, commandParameter);
     this.createDebug("set " + commandValue + " to " + commandParameter);
   }
 }

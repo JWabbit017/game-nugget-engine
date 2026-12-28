@@ -1,5 +1,5 @@
-import Display from "./display.js";
-import DebugHandler from "./debugHandler.js";
+import { Display } from "./display.js";
+import { DebugHandler } from "./debugHandler.js";
 import Logger from "./logging.js";
 
 export default class Device {

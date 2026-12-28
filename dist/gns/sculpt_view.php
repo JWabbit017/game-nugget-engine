@@ -26,7 +26,7 @@ $new = fopen($dirpath.'/'.$name.'.js', 'c');
 
 $view = "import * as GNE from '';
 
-const GameNugget = GNE.GameNugget;
+const GameNugget = GNE.Instance;
 const g = GNE.g;
 
 class $name extends GNE.View

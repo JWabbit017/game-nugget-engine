@@ -1,6 +1,6 @@
-import GameNugget from "../../init.js";
+import { Instance } from "../../init.js";
 import g from "../generic.js";
-import View from "../viewTemplate.js";
+import { View } from "../viewTemplate.js";
 
 class Log extends View {
   previous;
@@ -8,18 +8,18 @@ class Log extends View {
 
   constructor() {
     super(Log.HTML, {
-      postWrite: Log.postWrite,
-      a: Log.aEvent,
+      postConstruct: Log.postConstruct,
+      a: Log.a,
       b: Log.filterDebug,
     });
 
-    this.previous = GameNugget.display.currentView?.id ?? "defaultView";
+    this.previous = Instance.display.currentView?.id ?? "defaultView";
 
-    // TODO: Fix log view not being able to refresh anything happening while it is on screen - including its own postWrite
+    // TODO: Fix log view not being able to refresh anything happening while it is on screen - including its own postConstruct
   }
 
-  static postWrite() {
-    const reversed = GameNugget.logger.logs.reverse();
+  static postConstruct() {
+    const reversed = Instance.logger.logs.reverse();
     for (const entry of reversed) {
       const entryLine = g.newElement("span", `[${entry[0]}]: ${entry[1]}`);
 
@@ -30,23 +30,23 @@ class Log extends View {
           filter[0].substring(4, filter[0].length - 1).toLowerCase(),
         );
 
-        GameNugget.display.currentView.appendChild(entryLine);
+        Instance.display.currentView.appendChild(entryLine);
         continue;
       }
 
-      if (!Log.filter) GameNugget.display.currentView.appendChild(entryLine);
+      if (!Log.filter) Instance.display.currentView.appendChild(entryLine);
     }
-    GameNugget.logger.logs.reverse();
+    Instance.logger.logs.reverse();
   }
 
-  static aEvent() {
-    GameNugget.logger.clear();
-    GameNugget.display.refresh();
+  static a() {
+    Instance.logger.clear();
+    Instance.display.refresh();
   }
 
   static filterDebug() {
     Log.filter = !Log.filter;
-    GameNugget.display.refresh();
+    Instance.display.refresh();
   }
 
   static HTML() {

@@ -1,4 +1,4 @@
-import GameNugget from "../js/init.js";
+import { Instance } from "../js/init.js";
 import * as GNE from "../index.js";
 import pkg from "../../package.json" with { type: "json" };
 import { Terminal } from "../js/modules/views/terminal.js";
@@ -18,7 +18,7 @@ options: ${JSON.stringify(options) ?? "none"};`;
   static findWorkingClass(dir) {
     const result = dir.split("/");
 
-    if (result[0] ?? "" === "instance") GNS.wd = GameNugget;
+    if (result[0] ?? "" === "instance") GNS.wd = Instance;
     else GNS.wd = GNE;
 
     if (result[1]) {
@@ -40,15 +40,15 @@ options: ${JSON.stringify(options) ?? "none"};`;
 
     switch (param) {
       case "set":
-        if (optionName && (GameNugget.config[optionName] || force)) {
-          GameNugget.setOption(optionName, optionValue);
+        if (optionName && (Instance.config[optionName] || force)) {
+          Instance.setOption(optionName, optionValue);
           return `Set option ${optionName} to value ${optionValue}`;
         } else {
           throw `Option ${optionName} does not exist; if you want to create a new option you must be a superuser`;
         }
       case "get":
-        if (GameNugget.config[optionName]) {
-          return optionName + ": " + GameNugget.config[optionName];
+        if (Instance.config[optionName]) {
+          return optionName + ": " + Instance.config[optionName];
         } else {
           throw `Option ${optionName} does not exist`;
         }
@@ -58,7 +58,7 @@ options: ${JSON.stringify(options) ?? "none"};`;
   }
 
   static goto(dir, target, param, options) {
-    GameNugget.display.postView(
+    Instance.display.postView(
       param,
       options?.view ?? Object.values(options)[0] ?? null,
     );
@@ -98,13 +98,13 @@ options: ${JSON.stringify(options) ?? "none"};`;
   }
 
   static d(dir, target, param, options) {
-    GameNugget.display.currentImport.wd = param ?? "";
+    Instance.display.currentImport.wd = param ?? "";
     GNS.updateDir();
     return "OK";
   }
 
   static ad(dir, target, param, options) {
-    GameNugget.display.currentImport.wd += "/" + param ?? "";
+    Instance.display.currentImport.wd += "/" + param ?? "";
     GNS.updateDir();
     return "OK";
   }
@@ -136,8 +136,8 @@ options: ${JSON.stringify(options) ?? "none"};`;
   }
 
   static updateDir() {
-    GNS.findWorkingClass(GameNugget.display.currentImport.wd);
-    GameNugget.display.currentImport.clearInput();
+    GNS.findWorkingClass(Instance.display.currentImport.wd);
+    Instance.display.currentImport.clearInput();
     return "";
   }
 

@@ -1,6 +1,6 @@
 import { DHTMLReactiveState, ReactiveSlot, Slot } from "../dhtml.js";
 import g from "../generic.js";
-import View from "../viewTemplate.js";
+import { View } from "../viewTemplate.js";
 
 class TestView extends View {
   static count = new DHTMLReactiveState("hello");

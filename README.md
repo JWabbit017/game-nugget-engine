@@ -10,7 +10,7 @@ While we're working on neat documentation, here's a basic guide to get your Game
 2. Link "{your GNE folder}/game-nugget.css" to your project's index.php
 3. Use PHP to include "{your GNE folder}/gameNugget.php" inside your index's container div
 4. In your own script, import the following: import \* as GNE from "{your GNE folder}/index.js"
-5. Save GNE.GameNugget in a (preferrably) global scope variable - this is the live instance that will be running your app
+5. Save GNE.Instance in a (preferrably) global scope variable - this is the live instance that will be running your app
 6. Call GameNugget.start() at the end of your script
 
 And voila, on opening your index you should see a beautiful Game Nugget with the debug view loaded.

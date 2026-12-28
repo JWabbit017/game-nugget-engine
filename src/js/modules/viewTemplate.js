@@ -1,10 +1,10 @@
-import thisApp from "../init.js";
+import { Instance } from "../init.js";
 import g from "./generic.js";
 
-export default class View {
+export class View {
   events = {
-    preWrite: null,
-    postWrite: null,
+    preConstruct: null,
+    postConstruct: null,
     onDeconstruct: null,
     a: null,
     b: null,
@@ -22,7 +22,7 @@ export default class View {
    */
   element = null;
 
-  static app = thisApp;
+  static app = Instance;
   static appDisplay = View.app.display;
   static appControls = View.appDisplay.controls;
 
@@ -35,8 +35,8 @@ export default class View {
   constructor(
     construct = null,
     events = {
-      preWrite: null,
-      postWrite: null,
+      preConstruct: null,
+      postConstruct: null,
       onDeconstruct: null,
       a: null,
       b: null,
@@ -45,15 +45,15 @@ export default class View {
       misc: null,
     },
   ) {
-    if (construct) this.construct = construct ?? this?.HTML;
+    this.construct = construct ?? this?.HTML;
 
-    if (events) this.assignEvents(events);
+    if (events) this.events = events;
   }
 
   assignEvents(
     events = {
-      preWrite: null,
-      postWrite: null,
+      preConstruct: null,
+      postConstruct: null,
       onDeconstruct: null,
       a: null,
       b: null,
@@ -63,13 +63,13 @@ export default class View {
     },
   ) {
     if (events) {
-      this.events.preWrite = events?.preWrite ?? this?.preWrite;
-      this.events.postWrite = events?.postWrite ?? this?.postWrite;
+      this.events.preConstruct = events?.preConstruct ?? this?.preConstruct;
+      this.events.postConstruct = events?.postConstruct ?? this?.postConstruct;
       this.events.onDeconstruct = events?.onDeconstruct ?? this?.onDeconstruct;
-      this.events.a = events?.a ?? this?.aEvent;
-      this.events.b = events?.b ?? this?.bEvent;
-      this.events.up = events?.up ?? this?.upEvent;
-      this.events.down = events?.down ?? this?.downEvent;
+      this.events.a = events?.a ?? this?.a;
+      this.events.b = events?.b ?? this?.b;
+      this.events.up = events?.up ?? this?.up;
+      this.events.down = events?.down ?? this?.down;
       this.events.misc = events?.misc ?? this?.miscEvent;
     }
 
@@ -78,20 +78,36 @@ export default class View {
     }
   }
 
-  async #awaitPreWrite(event) {
+  static a() {
+
+  }
+
+  static b() {
+
+  }
+
+  static up() {
+
+  }
+
+  static down() {
+
+  }
+
+  async #awaitpreConstruct(event) {
     try {
       if (typeof event !== "function")
-        throw "preWriteEvent was passed but is not a function";
+        throw "preConstructEvent was passed but is not a function";
 
-      this.preWriteValue = await event();
+      this.preConstructValue = await event();
     } catch (err) {
-      g.catchToDebug("preWrite", err);
-      appDisplay.postView("error", ["preWrite", err]);
+      g.catchToDebug("preConstruct", err);
+      appDisplay.postView("error", ["preConstruct", err]);
     }
   }
 
   async build() {
-    if (this.events.preWrite) await this.#awaitPreWrite(this.events.preWrite);
+    if (this.events.preConstruct) await this.#awaitpreConstruct(this.events.preConstruct);
 
     if (typeof this.construct === "function") {
       this.element = await this.construct();
@@ -139,10 +155,10 @@ export default class View {
 
     if (nodeRemove) this.element.remove();
     else
-      document.querySelector(`#${thisApp.display?.activeViewName}`)?.remove();
+      document.querySelector(`#${Instance.display?.activeViewName}`)?.remove();
 
-    thisApp.logger.log(
-      `View '${thisApp.display?.activeViewName ?? ""}' deconstructed`,
+    Instance.logger.log(
+      `View '${Instance.display?.activeViewName ?? ""}' deconstructed`,
     );
   }
 }
